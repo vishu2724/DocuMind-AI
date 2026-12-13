@@ -3,7 +3,7 @@ from pathlib import Path
 import shutil
 from uuid import uuid4
 from pydantic import BaseModel
-
+import re
 from documind_ai.vector_store import store_documents
 from documind_ai.document_loader import load_pdf
 from documind_ai.text_splitter import split_documents
@@ -110,7 +110,7 @@ def retrieve(request: RetrieveRequest):
 @app.post("/chat")
 def chat(request: ChatRequest):
 
-    answer = generate_answer(
+    result = generate_answer(
         question=request.question,
         document_id=request.document_id
     )
@@ -118,5 +118,7 @@ def chat(request: ChatRequest):
     return {
         "question": request.question,
         "document_id": request.document_id,
-        "answer": answer
+        "answer": result["answer"],
+        "sources": result["sources"],
+        "invalid_citations": result["invalid_citations"]
     }
