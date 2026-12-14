@@ -17,7 +17,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://documind-ai-ochre-chi.vercel.app/",
+        "https://documind-ai-ochre-chi.vercel.app",
     ],
     allow_credentials=False,
     allow_methods=["*"],
