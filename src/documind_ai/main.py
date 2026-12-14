@@ -15,7 +15,10 @@ from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI(title="DocuMind AI")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://documind-ai-ochre-chi.vercel.app/",
+    ],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
