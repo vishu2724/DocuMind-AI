@@ -119,6 +119,5 @@ def chat(request: ChatRequest):
         "question": request.question,
         "document_id": request.document_id,
         "answer": result["answer"],
-        "sources": result["sources"],
-        "invalid_citations": result["invalid_citations"]
+        "sources": result["sources"]
     }

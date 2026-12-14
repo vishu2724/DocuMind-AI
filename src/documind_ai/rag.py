@@ -50,19 +50,18 @@ def generate_answer(question: str, document_id: str):
     if not documents:
         return {
             "answer": "No relevant document chunks found.",
-            "sources": [],
-            "invalid_citations":[]
+            "sources": []
         }
 
     context_parts = []
     sources = []
 
-    for i, doc in enumerate(documents, start=1):
+    for i, doc in enumerate(documents, start=1):#Har retrieved chunk ko temporary source ID assign ki
 
         filename = doc.metadata.get("filename", "Unknown")
-        page = doc.metadata.get("page", 0) + 1
+        page = doc.metadata.get("page", 0) + 1 #PyMuPDF page indexing zero se start karta hai, jabki user ke liye first page 1 hota hai
 
-        context_parts.append(
+        context_parts.append(#LLM ko text ke saath source information bhi di
             f"[{i}]\n"
             f"Filename: {filename}\n"
             f"Page: {page}\n"
@@ -78,17 +77,42 @@ def generate_answer(question: str, document_id: str):
     context = "\n\n".join(context_parts)
 
     answer = chain.invoke({
+    "context": context,
+    "question": question
+})
+
+filtered_sources, invalid_ids = validate_citations(
+    answer, sources
+)
+
+# Retry if invalid citations are found
+if invalid_ids:
+
+    print(f"Invalid citations detected: {invalid_ids}")
+
+    answer = chain.invoke({
         "context": context,
-        "question": question
+        "question": (
+            f"{question}\n\n"
+            f"Use only source IDs from 1 to {len(sources)}. "
+            "Do not generate nonexistent citations."
+        )
     })
 
     filtered_sources, invalid_ids = validate_citations(
-    answer, sources
-)
+        answer, sources
+    )
+
+# Fallback if retry also fails
+    if invalid_ids:
+        return {
+            "answer": "Unable to generate an answer with valid citations.",
+            "sources": []
+    }
+
     return {
-    "answer": answer,
-    "sources": filtered_sources,
-    "invalid_citations": invalid_ids
+        "answer": answer,
+        "sources": filtered_sources
 }
 
 def validate_citations(answer, sources):
