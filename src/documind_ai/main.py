@@ -9,9 +9,17 @@ from documind_ai.document_loader import load_pdf
 from documind_ai.text_splitter import split_documents
 from documind_ai.retriever import retrieve_documents
 from documind_ai.rag import generate_answer
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI(title="DocuMind AI")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 # Upload directory
