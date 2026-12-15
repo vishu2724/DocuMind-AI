@@ -146,7 +146,7 @@ DocuMind-AI/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/vishu2724/DocuMind-AI.git
 cd DocuMind-AI
 ```
 
@@ -285,25 +285,6 @@ Illustrative response:
 }
 ```
 
-## 🧩 Key Engineering Decisions
-
-### Modular RAG Architecture
-
-Document loading, chunking, embedding generation, vector storage, retrieval, and response generation are implemented as independent modules. This separation makes individual components easier to maintain and replace.
-
-### Metadata-Based Retrieval
-
-Every document is assigned a unique ID. Vector search uses metadata filtering to restrict retrieved chunks to the selected document.
-
-### Citation Validation
-
-Generated citation IDs are checked against the retrieved source IDs. Invalid references trigger a retry mechanism, helping reduce fabricated source references.
-
-This validation checks citation identifiers rather than guaranteeing the factual correctness of every generated claim.
-
-### Cloud-Based Embeddings
-
-The project initially used local BGE embeddings and a Docker-hosted Qdrant database. It was later migrated to Gemini embeddings and Upstash Vector to reduce backend resource requirements and simplify cloud deployment.
 
 ### Independent Deployment
 
